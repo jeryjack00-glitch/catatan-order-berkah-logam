@@ -338,7 +338,7 @@
 
     <div class="form-group">
       <label for="harga">Estimasi Harga (Rp)</label>
-      <input type="number" id="harga" placeholder="Contoh: 1500000" />
+      <input type="text" id="harga" inputmode="numeric" placeholder="Contoh: 300.000" />
     </div>
 
     <button class="btn btn-primary" onclick="generateOrder()">Generate Sketsa & Kesimpulan</button>
@@ -417,9 +417,21 @@
   // Set tanggal hari ini secara otomatis
   document.getElementById('tanggal').valueAsDate = new Date();
 
-  function formatRupiah(angka) {
-    if (!angka || isNaN(angka)) return 'Rp 0 (Belum diisi)';
-    return 'Rp ' + Number(angka).toLocaleString('id-ID');
+  // Format titik ribuan otomatis saat mengetik estimasi harga
+  const hargaInput = document.getElementById('harga');
+  hargaInput.addEventListener('input', function () {
+    const angkaBersih = this.value.replace(/\D/g, '');
+    if (!angkaBersih) {
+      this.value = '';
+      return;
+    }
+    this.value = Number(angkaBersih).toLocaleString('id-ID');
+  });
+
+  function formatRupiah(nilaiInput) {
+    const angkaBersih = String(nilaiInput || '').replace(/\D/g, '');
+    if (!angkaBersih) return 'Rp 0 (Belum diisi)';
+    return 'Rp ' + Number(angkaBersih).toLocaleString('id-ID');
   }
 
   function formatTanggalIndo(dateStr) {
